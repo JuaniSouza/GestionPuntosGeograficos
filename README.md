@@ -1,7 +1,7 @@
 # Gestión de puntos geográficos
 
 Aplicación web para crear, ver, editar y eliminar puntos geográficos sobre un
-mapa. Ejercicio técnico Full Stack.
+mapa. Proyecto Full Stack.
 
 - **Backend:** Python 3.13 + Django 5.2
 - **Base de datos:** SQLite
@@ -185,10 +185,10 @@ de mensajes.
 
 ### Django con vistas propias, sin Django REST Framework
 
-La consigna pide vistas y URLs de Django. La API son dos vistas basadas en
-clases (`PuntosView` y `PuntoDetalleView`) con un método por verbo HTTP;
-Django responde `405` solo si el verbo no está definido. Para cuatro endpoints
-no se justificaba sumar una dependencia.
+La API se resuelve con vistas y URLs propias de Django: son dos vistas
+basadas en clases (`PuntosView` y `PuntoDetalleView`) con un método por verbo
+HTTP; Django responde `405` solo si el verbo no está definido. Para cuatro
+endpoints no se justificaba sumar una dependencia.
 
 ### Una sola pantalla
 
@@ -231,7 +231,7 @@ no una aproximación binaria.
 ### Filtros en el navegador
 
 El buscador y el filtro por estado trabajan sobre los puntos ya cargados, sin
-pedirle nada al backend. Para la cantidad de puntos de este ejercicio es
+pedirle nada al backend. Para la cantidad de puntos de este proyecto es
 instantáneo y más simple. Con miles de puntos convendría filtrar y paginar en
 el servidor.
 
@@ -250,9 +250,8 @@ panel y se usa como margen, para que ningún marcador quede detrás.
 
 ### Inactivos visibles
 
-Los puntos inactivos se muestran en el mapa y en la tabla, en gris. La
-consigna pide mostrar los puntos y no indica ocultarlos; diferenciarlos por
-color conserva la información.
+Los puntos inactivos se muestran en el mapa y en la tabla, en gris. En lugar
+de ocultarlos, diferenciarlos por color conserva la información.
 
 ### Leaflet incluido en el proyecto
 
@@ -284,14 +283,14 @@ contenedor suele dar problemas de bloqueo y permisos.
 ### Servidor dentro del contenedor: desarrollo vs. producción
 
 El contenedor arranca con `python manage.py runserver`, el servidor de
-desarrollo de Django. Se eligió porque el ejercicio corre en una máquina
+desarrollo de Django. Se eligió porque el proyecto corre en una máquina
 local, con un solo usuario, y no suma dependencias ni configuración.
 
 No es adecuado para producción: la documentación de Django lo indica
 expresamente, porque no está pensado para carga real ni auditado en
 seguridad. Para un despliegue real cambiaría lo siguiente:
 
-| | Este ejercicio | Producción |
+| | Este proyecto | Producción |
 |---|---|---|
 | Servidor | `runserver` | Gunicorn (servidor WSGI con varios procesos) |
 | Archivos estáticos (CSS, JS) | Los sirve `runserver` | `collectstatic` + WhiteNoise o un Nginx delante |
@@ -321,7 +320,7 @@ variables de entorno (`DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,
 
 ## Mejoras posibles
 
-No se incluyeron porque la consigna no las pide:
+Quedaron fuera del alcance de esta versión:
 
 - Autenticación y permisos por usuario.
 - Paginación y filtros resueltos en el servidor, para muchos puntos.

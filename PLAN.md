@@ -1,6 +1,6 @@
 # Plan de trabajo
 
-Lista de pasos del ejercicio. Cada paso es un commit + push chico, que se puede
+Lista de pasos del proyecto. Cada paso es un commit + push chico, que se puede
 revertir por separado. Se marca `[x]` al terminar y verificar cada uno.
 
 **Regla de cada paso:** hacer → verificar (lo indicado en "Listo cuando") →
@@ -9,7 +9,7 @@ commit → push → marcar acá.
 ## Decisiones generales
 
 - Django con templates + JavaScript vanilla + Leaflet. Sin frameworks de frontend
-  ni Django REST Framework: la consigna pide vistas y URLs de Django.
+  ni Django REST Framework: alcanza con vistas y URLs de Django.
 - Una sola pantalla: mapa y tabla juntos. El CRUD se hace con `fetch` contra una
   API JSON propia, sin recargar la página.
 - La validación vive en el backend (modelo + `ModelForm`). El frontend valida
@@ -32,7 +32,7 @@ Se revisan al cerrar cada paso.
   rutas.
 - **Sin código repetido.** Lo que se usa dos veces va a una función.
 - **Sin funcionalidad que nadie pidió.** Nada de paginación, versionado ni
-  autenticación: la consigna no los pide y se anotan en el README como mejoras.
+  autenticación: quedan fuera del alcance y se anotan en el README como mejoras.
 
 ## Etapa 1 — Base del proyecto
 
@@ -79,15 +79,13 @@ Cada paso arranca por sus tests (caso feliz y casos de error).
 - [x] **17. Prueba de persistencia.** Crear un punto, `docker compose down`,
   `up`, y el punto sigue ahí.
 
-## Etapa 5 — Entrega
+## Etapa 5 — Documentación
 
 - [x] **18. README.** Instrucciones de ejecución, estructura, decisiones técnicas
   y endpoints.
-- [x] **19. Repaso final.** Revisión completa del código y guion para la defensa.
+- [x] **19. Repaso final.** Revisión completa del código.
 
 ## Etapa 6 — Mejoras de diseño
-
-Fuera de la consigna. Se tomó como referencia el estilo de GeoCrux.
 
 - [x] **20. Mapa a pantalla completa.** El listado pasa a ser un panel flotante
   que se puede plegar.
